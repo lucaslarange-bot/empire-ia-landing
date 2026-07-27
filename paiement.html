@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Paiement — L'Empire IA</title>
+<style>
+  :root{--bg:#0a0a0c;--bg-2:#111114;--card:#16161b;--card-border:#26262e;--gold:#f5b301;--gold-2:#ffd75e;--gold-soft:rgba(245,179,1,.12);--text:#f4f4f6;--muted:#9a9aa6;--green:#37d67a;--font:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif}
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:radial-gradient(700px 350px at 50% 0,rgba(245,179,1,.14),var(--bg) 70%);color:var(--text);font-family:var(--font);line-height:1.6;-webkit-font-smoothing:antialiased;min-height:100vh;padding:40px 20px}
+  a{text-decoration:none;color:inherit}
+  .gold{color:var(--gold)}
+  .wrap{max-width:560px;margin:0 auto}
+  .head{text-align:center;margin-bottom:28px}
+  .crown{font-size:38px}
+  h1{font-size:26px;font-weight:900;letter-spacing:-.5px;margin:8px 0 8px}
+  .price{font-size:30px;font-weight:900}
+  .price span{font-size:14px;font-weight:600;color:var(--muted)}
+  .sub{color:var(--muted);font-size:15px;margin-top:10px}
+  .method{background:var(--card);border:1px solid var(--card-border);border-radius:18px;padding:22px;margin-bottom:16px}
+  .m-head{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+  .m-head .ic{width:44px;height:44px;border-radius:12px;background:var(--gold-soft);display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0}
+  .m-head h3{font-size:17px;font-weight:800}
+  .m-head small{color:var(--muted);font-size:12.5px}
+  .tag{margin-left:auto;font-size:11px;font-weight:800;padding:4px 10px;border-radius:999px;background:rgba(55,214,122,.15);color:var(--green)}
+  .tag.manual{background:var(--gold-soft);color:var(--gold-2)}
+  .method p{color:var(--muted);font-size:13.5px;margin-bottom:14px}
+  .btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;font-weight:800;border-radius:12px;padding:15px;font-size:15.5px;border:none;cursor:pointer;transition:.2s}
+  .btn:hover{transform:translateY(-2px)}
+  .btn.card{background:linear-gradient(135deg,var(--gold),var(--gold-2));color:#1a1400}
+  .btn.paypal{background:#0070ba;color:#fff}
+  .crypto-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+  code{flex:1;min-width:200px;background:var(--bg-2);border:1px solid var(--card-border);border-radius:9px;padding:11px 12px;font-size:12px;word-break:break-all;color:var(--gold-2)}
+  .copy{background:var(--gold-soft);color:var(--gold-2);border:1px solid rgba(245,179,1,.3);border-radius:9px;padding:11px 15px;font-weight:700;font-size:13px;cursor:pointer}
+  .qr{text-align:center;margin:16px 0 4px}
+  .qr img{border-radius:10px;background:#16161b;padding:6px}
+  .small{font-size:12.5px;color:var(--muted);margin-top:12px}
+  .small a{color:var(--gold-2)}
+  .note{background:var(--gold-soft);border:1px solid rgba(245,179,1,.3);border-radius:12px;padding:14px 16px;color:var(--muted);font-size:13px;text-align:center;margin-top:8px}
+  .back{display:block;text-align:center;color:var(--muted);font-size:14px;font-weight:600;margin-top:22px}
+  .back:hover{color:var(--gold)}
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="head">
+      <div class="crown">👑</div>
+      <h1>Finalise ton accès à L'<span class="gold">Empire</span> IA</h1>
+      <div class="price">124 € <span>· paiement unique · accès à vie</span></div>
+      <p class="sub">Choisis ton moyen de paiement :</p>
+    </div>
+
+    <!-- CARTE / STRIPE -->
+    <div class="method">
+      <div class="m-head"><span class="ic">💳</span><div><h3>Carte bancaire</h3><small>Via Stripe · paiement sécurisé</small></div><span class="tag">Accès auto</span></div>
+      <p>Le plus rapide. Ton accès est livré automatiquement juste après le paiement (lien + code par email).</p>
+      <a class="btn card" href="https://shop.beacons.ai/prinnz/16cc7d49-8e69-4a7c-9c39-db7b660bf6b6" target="_blank" rel="noopener">Payer par carte — 124 €</a>
+    </div>
+
+    <!-- PAYPAL -->
+    <div class="method">
+      <div class="m-head"><span class="ic">🅿️</span><div><h3>PayPal</h3><small>Compte PayPal ou carte via PayPal</small></div><span class="tag">Accès auto</span></div>
+      <p>Après le paiement, tu es redirigé vers ta page d'accès avec le lien et le code d'invitation.</p>
+      <a class="btn paypal" href="https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&business=lucas.larange@gmail.com&item_name=Acces%20LEmpire%20IA%20a%20vie&amount=124.00&currency_code=EUR&return=https://empire-ia-landing.vercel.app/merci.html&rm=1" target="_blank" rel="noopener">Payer avec PayPal — 124 €</a>
+    </div>
+
+    <!-- CRYPTO -->
+    <div class="method">
+      <div class="m-head"><span class="ic">₿</span><div><h3>Crypto — Solana (SOL)</h3><small>Réseau Solana uniquement</small></div><span class="tag manual">Sous 24h</span></div>
+      <p>Envoie l'équivalent de 124 € en SOL sur le réseau <b>Solana</b> à cette adresse :</p>
+      <div class="crypto-row">
+        <code id="addr">2hh9Zv7vaECtQByEbakCpWC5y9icNCVEsiWn8LPkVPWx</code>
+        <button class="copy" onclick="copyAddr(this)">Copier</button>
+      </div>
+      <div class="qr"><img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&bgcolor=22-22-27&color=245-179-1&data=2hh9Zv7vaECtQByEbakCpWC5y9icNCVEsiWn8LPkVPWx" alt="QR Solana" width="150" height="150"></div>
+      <div class="small">📩 Puis envoie ta preuve (hash de transaction) à <a href="mailto:lucas.larange@gmail.com">lucas.larange@gmail.com</a> — tu reçois ton accès sous 24h.</div>
+    </div>
+
+    <div class="note">🔒 Garantie 14 jours. Après paiement carte ou PayPal, tu crées ton compte avec le code d'invitation reçu.</div>
+    <a class="back" href="/">← Retour à la page</a>
+  </div>
+  <script>
+    function copyAddr(btn){
+      var t = document.getElementById('addr').textContent.trim();
+      navigator.clipboard.writeText(t).then(function(){
+        var o = btn.textContent; btn.textContent = 'Copié ✓';
+        setTimeout(function(){ btn.textContent = o; }, 1500);
+      });
+    }
+  </script>
+</body>
+</html>
