@@ -285,6 +285,14 @@
       setTimeout(function(){ btn.textContent = old; }, 1500);
     });
   }
+  (function(){
+    var ref = new URLSearchParams(location.search).get('ref');
+    if(ref){
+      document.querySelectorAll('a[href="/paiement.html"]').forEach(function(a){
+        a.href = '/paiement.html?ref=' + encodeURIComponent(ref);
+      });
+    }
+  })();
 </script>
 
 </body>

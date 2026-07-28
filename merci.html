@@ -33,8 +33,17 @@
       <li>Entre ton code d'invitation : <b>EMPIRE-VIP-2026</b></li>
       <li>Crée ton compte (email + mot de passe) et tu es dedans !</li>
     </ol>
-    <a class="btn" href="https://empire-ia-plateforme.vercel.app" target="_blank" rel="noopener">Accéder à la plateforme →</a>
+    <a class="btn" id="platformBtn" href="https://empire-ia-plateforme.vercel.app" target="_blank" rel="noopener">Accéder à la plateforme →</a>
     <div class="small">Un souci pour te connecter ? Écris à <a href="mailto:lucas.larange@gmail.com">lucas.larange@gmail.com</a></div>
   </div>
+  <script>
+    (function(){
+      var ref = new URLSearchParams(location.search).get('ref');
+      if(ref){
+        var b = document.getElementById('platformBtn');
+        if(b){ b.href = b.href + '?ref=' + encodeURIComponent(ref); }
+      }
+    })();
+  </script>
 </body>
 </html>

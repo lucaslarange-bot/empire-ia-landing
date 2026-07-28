@@ -87,6 +87,15 @@
         setTimeout(function(){ btn.textContent = o; }, 1500);
       });
     }
+    (function(){
+      var ref = new URLSearchParams(location.search).get('ref');
+      if(ref){
+        var pp = document.querySelector('a.btn.paypal');
+        if(pp){ pp.href = pp.href.replace('merci.html', 'merci.html?ref=' + encodeURIComponent(ref)); }
+        var back = document.querySelector('a.back');
+        if(back){ back.href = '/?ref=' + encodeURIComponent(ref); }
+      }
+    })();
   </script>
 </body>
 </html>
