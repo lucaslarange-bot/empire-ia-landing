@@ -57,41 +57,13 @@
       <a class="btn card" href="https://shop.beacons.ai/prinnz/16cc7d49-8e69-4a7c-9c39-db7b660bf6b6" target="_blank" rel="noopener">Payer par carte — 124 €</a>
     </div>
 
-    <!-- PAYPAL -->
-    <div class="method">
-      <div class="m-head"><span class="ic">🅿️</span><div><h3>PayPal</h3><small>Compte PayPal ou carte via PayPal</small></div><span class="tag">Accès auto</span></div>
-      <p>Après le paiement, tu es redirigé vers ta page d'accès avec le lien et le code d'invitation.</p>
-      <a class="btn paypal" href="https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&business=lucas.larange@gmail.com&item_name=Acces%20LEmpire%20IA%20a%20vie&amount=124.00&currency_code=EUR&return=https://empire-ia-landing.vercel.app/merci.html&rm=1" target="_blank" rel="noopener">Payer avec PayPal — 124 €</a>
-    </div>
-
-    <!-- CRYPTO -->
-    <div class="method">
-      <div class="m-head"><span class="ic">₿</span><div><h3>Crypto — Solana (SOL)</h3><small>Réseau Solana uniquement</small></div><span class="tag manual">Sous 24h</span></div>
-      <p>Envoie l'équivalent de 124 € en SOL sur le réseau <b>Solana</b> à cette adresse :</p>
-      <div class="crypto-row">
-        <code id="addr">CU34sMPZP77pbvsm3yTCtPFYb4imFNJQh1CpCseDa5WW</code>
-        <button class="copy" onclick="copyAddr(this)">Copier</button>
-      </div>
-      <div class="qr"><img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&bgcolor=22-22-27&color=245-179-1&data=CU34sMPZP77pbvsm3yTCtPFYb4imFNJQh1CpCseDa5WW" alt="QR Solana" width="150" height="150"></div>
-      <div class="small">📩 Puis envoie ta preuve (hash de transaction) à <a href="mailto:lucas.larange@gmail.com">lucas.larange@gmail.com</a> — tu reçois ton accès sous 24h.</div>
-    </div>
-
-    <div class="note">🔒 Garantie 14 jours. Après paiement carte ou PayPal, tu crées ton compte avec le code d'invitation reçu.</div>
+    <div class="note">🔒 Garantie 14 jours. Après paiement, tu crées ton compte avec le code d'invitation reçu.</div>
     <a class="back" href="/">← Retour à la page</a>
   </div>
   <script>
-    function copyAddr(btn){
-      var t = document.getElementById('addr').textContent.trim();
-      navigator.clipboard.writeText(t).then(function(){
-        var o = btn.textContent; btn.textContent = 'Copié ✓';
-        setTimeout(function(){ btn.textContent = o; }, 1500);
-      });
-    }
     (function(){
       var ref = new URLSearchParams(location.search).get('ref');
       if(ref){
-        var pp = document.querySelector('a.btn.paypal');
-        if(pp){ pp.href = pp.href.replace('merci.html', 'merci.html?ref=' + encodeURIComponent(ref)); }
         var back = document.querySelector('a.back');
         if(back){ back.href = '/?ref=' + encodeURIComponent(ref); }
       }
